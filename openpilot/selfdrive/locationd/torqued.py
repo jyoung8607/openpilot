@@ -74,6 +74,9 @@ class TorqueEstimator(ParameterEstimator):
     self.offline_latAccelFactor = 0.0
     self.resets = 0.0
     self.use_params = CP.brand in ALLOWED_CARS and CP.lateralTuning.which() == 'torque'
+    # DEV TEST: drive VW on fixed offline torque parameters, learner still runs and logs but is not used
+    if CP.brand == 'volkswagen':
+      self.use_params = False
 
     if CP.lateralTuning.which() == 'torque':
       self.offline_friction = CP.lateralTuning.torque.friction
