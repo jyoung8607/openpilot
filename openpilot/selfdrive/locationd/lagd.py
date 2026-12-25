@@ -183,8 +183,6 @@ class LateralLagEstimator:
     self.okay_window_sec = okay_window_sec
     self.min_recovery_buffer_sec = min_recovery_buffer_sec
     self.initial_lag = CP.steerActuatorDelay + 0.2
-    # DEV TEST: drive VW on the fixed initial delay, estimator still runs and logs but is not used
-    self.use_estimate = CP.brand != 'volkswagen'
     self.block_size = block_size
     self.block_count = block_count
     self.min_valid_block_count = min_valid_block_count
@@ -236,7 +234,7 @@ class LateralLagEstimator:
     else:
       lateralDelay.status = log.LateralDelay.Status.unestimated
 
-    if lateralDelay.status == log.LateralDelay.Status.estimated and self.use_estimate:
+    if lateralDelay.status == log.LateralDelay.Status.estimated:
       lateralDelay.lateralDelay = min(MAX_LAG, max(MIN_LAG, valid_mean_lag))
     else:
       lateralDelay.lateralDelay = self.initial_lag
